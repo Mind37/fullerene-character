@@ -1,0 +1,27 @@
+C60: 1812 isomers, 1640766 pairs, excluded 1640766 (by order: {4: 1384796, 6: 113498, 7: 135915, 8: 5785, 9: 762, 10: 10}), surviving 0
+C58: 1205 isomers, 725410 pairs, excluded 725410 (by order: {4: 606161, 6: 52838, 7: 63388, 8: 2622, 9: 396, 10: 5}), surviving 0
+C56: 924 isomers, 426426 pairs, excluded 426426 (by order: {4: 360921, 6: 27016, 7: 37023, 8: 1318, 9: 146, 10: 2}), surviving 0
+C54: 580 isomers, 167910 pairs, excluded 167910 (by order: {4: 139934, 6: 11381, 7: 15950, 8: 571, 9: 74}), surviving 0
+C52: 437 isomers, 95266 pairs, excluded 95266 (by order: {4: 80116, 6: 5849, 7: 8992, 8: 273, 9: 36}), surviving 0
+C50: 271 isomers, 36585 pairs, excluded 36585 (by order: {4: 30675, 6: 2358, 7: 3434, 8: 111, 9: 7}), surviving 0
+C48: 199 isomers, 19701 pairs, excluded 19701 (by order: {4: 16528, 6: 1028, 7: 2104, 8: 39, 9: 2}), surviving 0
+C46: 116 isomers, 6670 pairs, excluded 6670 (by order: {4: 5521, 6: 421, 7: 711, 8: 16, 9: 1}), surviving 0
+C44: 89 isomers, 3916 pairs, excluded 3915 (by order: {4: 3287, 6: 199, 7: 422, 8: 7}), surviving 1: [(71, 79, [-1, 1])]
+C42: 45 isomers, 990 pairs, excluded 990 (by order: {4: 809, 6: 54, 7: 126, 8: 1}), surviving 0
+C40: 40 isomers, 780 pairs, excluded 780 (by order: {4: 659, 6: 37, 7: 83, 8: 1}), surviving 0
+C38: 17 isomers, 136 pairs, excluded 136 (by order: {4: 117, 6: 5, 7: 14}), surviving 0
+C36: 15 isomers, 105 pairs, excluded 105 (by order: {4: 91, 6: 5, 7: 8, 8: 1}), surviving 0
+C34: 6 isomers, 15 pairs, excluded 15 (by order: {4: 9, 6: 2, 7: 4}), surviving 0
+C32: 6 isomers, 15 pairs, excluded 15 (by order: {4: 12, 6: 1, 7: 2}), surviving 0
+C30: 3 isomers, 3 pairs, excluded 3 (by order: {4: 3}), surviving 0
+C28: 2 isomers, 1 pairs, excluded 1 (by order: {4: 1}), surviving 0
+C26: 1 isomers, 0 pairs, excluded 0 (by order: {}), surviving 0
+C24: 1 isomers, 0 pairs, excluded 0 (by order: {}), surviving 0
+C20: 1 isomers, 0 pairs, excluded 0 (by order: {}), surviving 0
+
+Total: 3124695 same-size pairs; excluded 3124694; by the order k that first excludes: {4: 2629640, 6: 214692, 7: 268176, 8: 10745, 9: 1424, 10: 17}
+Surviving pairs (cospectral at the positive roots of g): [(44, 71, 79, [-1, 1])]
+
+real	0m31.282s
+user	1m35.551s
+sys	0m0.649s
