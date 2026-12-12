@@ -1,5 +1,12 @@
 # Counterexamples to the fullerene character conjecture and a spectral classification through C₆₀
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25110921.svg)](https://doi.org/10.5281/zenodo.25110921)
+
+Archived at Zenodo: [10.5281/zenodo.25110921](https://doi.org/10.5281/zenodo.25110921) always resolves to the latest
+version.
+- **Version 1.0.1** adds this DOI to the paper; the code is unchanged.
+- **Version 1.0.0** is [10.5281/zenodo.25110922](https://doi.org/10.5281/zenodo.25110922).
+
 Bille, Buchstaber and Spodarev ([J. Chem. Inf. Model. 65 (2025), 2911–2923](https://doi.org/10.1021/acs.jcim.4c01997),
 [arXiv:2410.19322](https://arxiv.org/abs/2410.19322)) defined the (α, β)-character
 ch_{α,β}(T) = tr exp(αA + βD) of a dual fullerene graph T (A adjacency, D degrees) and conjectured that for all

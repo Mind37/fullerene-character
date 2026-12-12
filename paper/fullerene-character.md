@@ -313,7 +313,7 @@ the one that found it, and the certificate recomputed from exact characteristic 
 cross-checked against matrix powers. All programs use exact integer or rational arithmetic for every claim; floating
 point appears only in the drawings.
 
-The programs, their outputs and the source of this paper will be archived at Zenodo and on GitHub (Mind37); the
+The programs, their outputs and the source of this paper are archived at Zenodo, `\url{https://doi.org/10.5281/zenodo.25110921}`{=latex} (the DOI resolves to the latest version), and maintained on GitHub, `\url{https://github.com/Mind37/fullerene-character}`{=latex}, under the MIT license; the
 classification of Section \ref{sec:census} runs in under a minute, the generation of all isomers up to C$_{60}$ in
 about half an hour.
 
