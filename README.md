@@ -5,7 +5,7 @@
 Archived at Zenodo: [10.5281/zenodo.25110921](https://doi.org/10.5281/zenodo.25110921) always resolves to the latest
 version.
 - **Version 1.0.2** extends the classification (Theorem 3) from C₆₀ to C₈₀: parallel generator and classifier,
-  isomer lists C₆₂–C₈₀ (gzipped), logs, and the revised paper.
+  isomer lists C₆₂–C₈₀ (gzipped), logs, and the revised paper: [10.5281/zenodo.25129830](https://doi.org/10.5281/zenodo.25129830).
 - **Version 1.0.1** adds this DOI to the paper; the code is unchanged.
 - **Version 1.0.0** is [10.5281/zenodo.25110922](https://doi.org/10.5281/zenodo.25110922).
 
