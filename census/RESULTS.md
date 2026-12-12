@@ -1,11 +1,14 @@
-# The cospectrality census (December 12, 2026)
+# Section 5 of plan02 — the cospectrality census (December 12, 2026)
 
 ```
 python3 spiral_gen.py 20 24 ... 60       # our own face-spiral generator; writes isomers_C<n>.txt   (~27 min to C60)
 python3 cospectral.py 28 30 ... 60      # fingerprints and exact confirmation                      (~2 min)
 python3 verify_pair.py 44 71 79 1 1     # independent verification of the C44 pair
+python3 all_t.py                         # every positive t through C60                             (31 s)
+python3 spiral_par.py 62 64 ... 80       # parallel generator (10 cores), same output format         (~4 h to C80)
+python3 all_t_par.py 62 64 ... 80        # parallel all-t classification                            (~21 min)
 ```
-Logs: `generation.log`, `census.log`. The pair is saved in `pair_C44_71_79_t1-1.json`.
+Logs: `generation.log`, `census.log`, `all_t.log`; C62-C80: `generation_62_80.log`, `all_t_62_80.log`. The pair is saved in `pair_C44_71_79_t1-1.json`.
 
 ## The generator
 
@@ -70,7 +73,7 @@ t = 1/4, 1/3, 2, 3 in this range; t = 1 fails at C₄₄.
 
 ## Every positive t, through C₆₀ (`all_t.py`, log `all_t.log`)
 
-Independent of a reviewer's `check_positive_ratios.py` (not used or read). With M(t) = A + t(D − 6I) = A − tP
+Independent of evaluation01's `check_positive_ratios.py` (not used or read). With M(t) = A + t(D − 6I) = A − tP
 (P the pentagon indicator; the shift preserves cospectrality), two duals on N vertices are cospectral for A + tD iff
 τₖ(t) = tr M(t)ᵏ agree for k = 1..N (Newton). For each same-size pair the gcd of pₖ = τₖ(G) − τₖ(H) is accumulated
 over k; the pair is excluded at the first k where the gcd has no positive real root (Descartes, then an exact Sturm
@@ -83,9 +86,9 @@ t > 0. The single exception is C₄₄ isomers 71 and 79, whose gcd is t − 1: 
 | first excluding order k | 4 | 6 | 7 | 8 | 9 | 10 |
 |---|---:|---:|---:|---:|---:|---:|
 | pairs (this program) | 2,629,640 | 214,692 | 268,176 | 10,745 | 1,424 | 17 |
-| pairs (a reviewer) | 2,629,640 | 214,687 | 268,103 | 10,085 | 2,158 | 19 (and 2 at k = 11) |
+| pairs (evaluation01) | 2,629,640 | 214,687 | 268,103 | 10,085 | 2,158 | 19 (and 2 at k = 11) |
 
-Same pair total, same single survivor, same counts at k = 4. From k = 6 on, a reviewer excludes some pairs later;
+Same pair total, same single survivor, same counts at k = 4. From k = 6 on, evaluation01 excludes some pairs later;
 that is consistent with a stricter stopping rule there (for example also requiring no root at t = 0, or a constant
 gcd). It affects only the order at which pairs are excluded, not the classification.
 
@@ -103,7 +106,31 @@ triangle), a computation-free proof of non-isomorphism.
 1. Novelty: search for signless Laplacian (Q-) cospectral fullerene duals or triangulations, and whether the C₄₄ pair
    is known.
 2. Done (all_t.py, above): through C₆₀ the only positive t is t = 1, for the C₄₄ pair.
-3. Extend the census beyond C₆₀ (port the generator to C++, or speed it up) to test t = 1/2 further.
+3. Done (below): extended through C₈₀; still only the C₄₄ pair.
 4. Structure: done in [C44_STRUCTURE.md](C44_STRUCTURE.md). Both duals have rotation group D₃ acting freely (4 orbits
    of 6); Q splits into A₁, A₂ (4 × 4 each) and E blocks, and the two duals are cospectral block by block, on
    different base graphs. Family: open.
+
+## Through C₈₀ (December 12, 2026: `spiral_par.py`, `all_t_par.py`)
+
+`spiral_par.py` runs the same spiral windup split across 10 processes by the first 10 spiral faces (5/6 prefixes),
+deduplicates with a faster canonical code (least BFS code rooted only at pentagons with the minimal local invariant,
+which is still an isomorphism invariant choice), and merges chunks in prefix order, so the output is in the same
+order as `spiral_gen.py`. On C₂₀–C₆₀ its isomer files are byte-identical to `spiral_gen.py`'s.
+`all_t_par.py` is `all_t.py` with the order-4 test vectorised and the pairs split across processes; on C₂₀–C₆₀ its
+output is identical to `all_t.log`.
+
+**Isomer counts equal OEIS A007894 for every size from C₆₂ to C₈₀:** 2,385, 3,465, 4,478, 6,332, 8,149, 11,190,
+14,246, 19,151, 24,109, 31,924 (125,429 isomers; 11.6 million spirals at C₈₀).
+
+**Result: of the 1,219,716,502 same-size pairs C₆₂–C₈₀, none is cospectral for A + tD at any t > 0.** Every pair is
+excluded by order 13 (one C₈₀ pair needs k = 13, eleven need 12).
+
+| first excluding order k | 4 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| pairs C₆₂–C₈₀ | 1,021,397,959 | 115,681,303 | 76,151,559 | 5,231,209 | 1,245,856 | 7,886 | 698 | 31 | 1 |
+
+Together with C₂₀–C₆₀: **of all 1,222,841,197 same-size pairs of fullerenes with at most 80 atoms, the C₄₄ pair at
+t = 1 is the only one cospectral for A + tD at some t > 0.** So for every algebraic α, β ∈ (0,1) the character
+separates all fullerenes with at most 80 atoms except that pair when α = β; in particular (1/2, 1/4) works through
+C₈₀.

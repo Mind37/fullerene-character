@@ -1,5 +1,5 @@
 ---
-title: "Counterexamples to the fullerene character conjecture and a spectral classification through C$_{60}$"
+title: "Counterexamples to the fullerene character conjecture and a spectral classification through C$_{80}$"
 author: '`Bill Parker\\[2pt]\small Mind37`{=latex}'
 date: "December 12, 2026"
 documentclass: article
@@ -32,10 +32,10 @@ abstract: |
   a free action of the dihedral group $D_3$, and the coincidence splits into two $4 \times 4$ and one degree-8
   identity. Conversely, by the Lindemann–Weierstrass theorem, at algebraic parameters two characters are equal if
   and only if the dual graphs are cospectral for $A + (\beta/\alpha) D$. Using our own fullerene generator and exact
-  polynomial arithmetic we determine every positive ratio $t$ at which two isomers with at most 60 carbon atoms are
-  cospectral for $A + tD$: among all 3,124,695 pairs, the C$_{44}$ pair at $t = 1$ is the only one. Hence for
-  algebraic parameters the character separates all fullerenes up to C$_{60}$ except that pair on the diagonal,
-  and in particular the parameters $(1/2, 1/4)$ recommended by the authors work through C$_{60}$. Finally, two
+  polynomial arithmetic we determine every positive ratio $t$ at which two isomers with at most 80 carbon atoms are
+  cospectral for $A + tD$: among all 1,222,841,197 pairs, the C$_{44}$ pair at $t = 1$ is the only one. Hence for
+  algebraic parameters the character separates all fullerenes up to C$_{80}$ except that pair on the diagonal,
+  and in particular the parameters $(1/2, 1/4)$ recommended by the authors work through C$_{80}$. Finally, two
   C$_{60}$ isomers related by Stone–Wales transformations have equal characters at $\alpha = 9/10$ and some
   $\beta \in (3/10, 7/20)$, which must be transcendental; so the restriction to algebraic parameters cannot be
   dropped.
@@ -70,7 +70,7 @@ extensive numerical experiments the authors stated:
 and asked, as Open Problem 4, to prove or falsify it. The same conjecture appears as Conjecture 4.9 and Open Problem 6 of Bille's dissertation [2], which also leaves it open. They recommended the parameters $\alpha = 2\beta = 1/2$ for
 dual graphs. The character was also proposed as the basis of a linear ordering of all fullerenes.
 
-**Results.** We falsify the conjecture and describe precisely where it holds through C$_{60}$.
+**Results.** We falsify the conjecture and describe precisely where it holds through C$_{80}$.
 
 \begin{theorem}\label{thm:c44}
 The dual graphs $T_{72}$ and $T_{80}$ of the C$_{44}$ isomers with canonical spirals
@@ -95,15 +95,15 @@ have equal characters at algebraic parameters.
 \end{theorem}
 
 \begin{theorem}\label{thm:census}
-Let $T, T'$ be dual graphs of non-isomorphic fullerenes with the same number $n \le 60$ of carbon atoms. If $A_T + tD_T$
+Let $T, T'$ be dual graphs of non-isomorphic fullerenes with the same number $n \le 80$ of carbon atoms. If $A_T + tD_T$
 and $A_{T'} + tD_{T'}$ are cospectral for some real $t > 0$, then $\{T, T'\} = \{T_{72}, T_{80}\}$ (C$_{44}$) and
 $t = 1$. (Computer-assisted.)
 \end{theorem}
 
 \begin{corollary}\label{cor:separate}
 For all algebraic $\alpha, \beta \in (0, 1)$, the character $\operatorname{ch}_{\alpha,\beta}$ separates all
-fullerenes with at most $60$ carbon atoms, except $T_{72}$ and $T_{80}$ when $\alpha = \beta$. In particular,
-Conjecture 3 holds at the recommended parameters $(1/2, 1/4)$ for all fullerenes up to C$_{60}$.
+fullerenes with at most $80$ carbon atoms, except $T_{72}$ and $T_{80}$ when $\alpha = \beta$. In particular,
+Conjecture 3 holds at the recommended parameters $(1/2, 1/4)$ for all fullerenes up to C$_{80}$.
 \end{corollary}
 
 \begin{proof}
@@ -236,14 +236,16 @@ $$
 whose only positive root is $t = 1$. At $t = 0$ this is the difference $40{,}386 - 40{,}362$ of the sixth adjacency
 moments.
 
-# Every positive ratio through C$_{60}$ {#sec:census}
+# Every positive ratio through C$_{80}$ {#sec:census}
 
-**Generation.** We generated all fullerenes C$_{20}$ to C$_{60}$ with our own program: a depth-first search over face
+**Generation.** We generated all fullerenes C$_{20}$ to C$_{80}$ with our own program: a depth-first search over face
 spirals in the dual (each new vertex attached to the previous one and to the oldest open boundary vertex, with
 pruning as soon as a degree is exceeded or a saturated vertex is stranded inside the boundary), with isomers
 identified by a canonical code of the planar embedding (the least breadth-first numbering over all directed edges
 and both orientations). Since every fullerene below 380 atoms has a spiral [5], the search is complete. The numbers
-of isomers agree with OEIS A007894 [9] for every $n$ from 20 to 60: 5,770 isomers in all.
+of isomers agree with OEIS A007894 [9] for every $n$ from 20 to 80: 131,199 isomers in all, 31,924 of them C$_{80}$.
+Beyond C$_{60}$ the same search was split into independent pieces by the first ten faces of the spiral and run in
+parallel; on C$_{20}$ to C$_{60}$ this parallel version reproduces the output of the serial one exactly.
 
 **Reduction to polynomials.** For a dual on $N$ vertices let $\tau_k(t) = \operatorname{tr}(A - tP)^k$, an integer
 polynomial of degree at most $k$. Two duals on $N$ vertices are cospectral for $A + tD$ exactly when their
@@ -257,18 +259,30 @@ Positive real roots were counted exactly, by Descartes' rule of signs and, when 
 sequences over $\mathbb{Q}$. The result:
 
 \begin{center}
-\begin{tabular}{lrrrrrrr}
+\begin{tabular}{lrrrr}
 \toprule
-first excluding order $k$ & 4 & 6 & 7 & 8 & 9 & 10 & total \\
+first excluding order $k$ & C$_{28}$--C$_{60}$ & C$_{62}$--C$_{80}$ & total \\
 \midrule
-pairs & 2,629,640 & 214,692 & 268,176 & 10,745 & 1,424 & 17 & 3,124,694 \\
+4 & 2,629,640 & 1,021,397,959 & 1,024,027,599 \\
+6 & 214,692 & 115,681,303 & 115,895,995 \\
+7 & 268,176 & 76,151,559 & 76,419,735 \\
+8 & 10,745 & 5,231,209 & 5,241,954 \\
+9 & 1,424 & 1,245,856 & 1,247,280 \\
+10 & 17 & 7,886 & 7,903 \\
+11 & & 698 & 698 \\
+12 & & 31 & 31 \\
+13 & & 1 & 1 \\
+\midrule
+excluded & 3,124,694 & 1,219,716,502 & 1,222,841,196 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-All 3,124,695 same-size pairs from C$_{28}$ to C$_{60}$ except one are excluded by order 10; the exception is the
-C$_{44}$ pair of Theorem \ref{thm:c44}, with $g_N = t - 1$. This proves Theorem \ref{thm:census}. An independent
-program written by a reviewer, using the same reduction, found the same pair total and the same unique survivor.
+All 1,222,841,197 same-size pairs from C$_{28}$ to C$_{80}$ except one are excluded by order 13; the exception is the
+C$_{44}$ pair of Theorem \ref{thm:c44}, with $g_N = t - 1$. This proves Theorem \ref{thm:census}. Through C$_{60}$,
+an independent program written by a reviewer, using the same reduction, found the same pair total and the same
+unique survivor. Beyond C$_{60}$ the pairs were distributed over parallel processes by a version of the program that
+reproduces its C$_{20}$--C$_{60}$ output exactly; no pair from C$_{62}$ to C$_{80}$ survives.
 
 **A census at fixed ratios.** As a separate check we fingerprinted every dual by the characteristic polynomial of
 $qA + pD$ modulo $2^{31} - 1$ for $t = p/q \in \{0, 1/4, 1/3, 1/2, 1, 2, 3\}$ and confirmed every collision exactly.
@@ -308,19 +322,20 @@ The main claims were each checked by two programs sharing no code. The C$_{44}$ 
 spirals by a separate implementation, which recovers the faces, checks that both graphs are duals of 3-connected
 cubic polyhedra with twelve pentagons, confirms the pentagon clusters, and computes $\det(xI - A - D)$ by the
 Faddeev–LeVerrier recursion in exact rational arithmetic; the census found the pair through characteristic
-polynomials modulo a prime confirmed by exact determinants. The classification of Section \ref{sec:census} was reproduced by an independent program written by a reviewer (same pair total, same survivor). The $D_3$ decomposition was computed exactly, by one program, from the automorphisms of the planar embeddings; it explains Theorem \ref{thm:c44} but is not needed for its proof. The C$_{60}$ pair was rebuilt from face lists by a program independent of
+polynomials modulo a prime confirmed by exact determinants. The classification of Section \ref{sec:census} through C$_{60}$ was reproduced by an independent program written by a reviewer (same pair total, same survivor); the isomer counts through C$_{80}$ agree with OEIS A007894. The $D_3$ decomposition was computed exactly, by one program, from the automorphisms of the planar embeddings; it explains Theorem \ref{thm:c44} but is not needed for its proof. The C$_{60}$ pair was rebuilt from face lists by a program independent of
 the one that found it, and the certificate recomputed from exact characteristic polynomials via Newton's identities,
 cross-checked against matrix powers. All programs use exact integer or rational arithmetic for every claim; floating
 point appears only in the drawings.
 
 The programs, their outputs and the source of this paper are archived at Zenodo, `\url{https://doi.org/10.5281/zenodo.25110921}`{=latex} (the DOI resolves to the latest version), and maintained on GitHub, `\url{https://github.com/Mind37/fullerene-character}`{=latex}, under the MIT license; the
-classification of Section \ref{sec:census} runs in under a minute, the generation of all isomers up to C$_{60}$ in
-about half an hour.
+classification of Section \ref{sec:census} runs in under a minute through C$_{60}$, the generation of all isomers up to
+C$_{60}$ in about half an hour; through C$_{80}$, on ten cores, generation takes about four hours and the
+classification about twenty minutes.
 
 # Open problems {#sec:open}
 
 1. **The recommended parameters.** Is the character at $(1/2, 1/4)$, equivalently the spectrum of $2A + D$, a complete
-   invariant of dual fullerenes? It is up to C$_{60}$.
+   invariant of dual fullerenes? It is up to C$_{80}$.
 2. **Families.** Is the C$_{44}$ pair the first of an infinite family of signless-Laplacian-cospectral dual fullerenes,
    for example among cages with a free $D_3$ action, or obtained by inserting hexagonal belts?
 3. **Generalized spectra.** Are dual fullerenes determined by the bivariate polynomial $\det(xI - A - tD)$? If so,

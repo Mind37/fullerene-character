@@ -1,4 +1,4 @@
-"""Fullerene generator by the face-spiral (windup) algorithm, written from scratch (see the paper).
+"""Fullerene generator by the face-spiral (windup) algorithm, written from scratch (plan02.md, section 5).
 
 Works with the dual: a sphere triangulation with 12 vertices of degree 5 (pentagons) and N - 12 of degree 6
 (hexagons), N = n/2 + 2 for C_n. Vertices are added in spiral order. The boundary of the current patch is kept as a
@@ -19,9 +19,10 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def windup(N, targets_iter):
+def windup(N, targets_iter, prefix=None):
     """Depth-first search over spirals of length N with exactly 12 fives. Yields triangle lists of closed
-    triangulations (each spiral that winds up)."""
+    triangulations (each spiral that winds up). With prefix (a tuple of 5s and 6s), only spirals whose first faces
+    have exactly those degrees are searched (used by spiral_par.py to split the search)."""
     adj = [0] * N          # bitmask adjacency
     deg = [0] * N
     tgt = [0] * N
@@ -39,7 +40,7 @@ def windup(N, targets_iter):
                 yield list(tris)
             return
         remaining = N - k
-        for d in (5, 6):
+        for d in ((prefix[k],) if prefix is not None and k < len(prefix) else (5, 6)):
             if d == 5 and fives == 12:
                 continue
             if d == 6 and 12 - fives > remaining - 1:

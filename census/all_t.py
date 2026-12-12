@@ -1,5 +1,5 @@
-"""Every positive t at which two same-size dual fullerenes are cospectral for A + tD, through C_60 (the paper
-section 5; a reviewer's suggestion). Written independently of a reviewer's program.
+"""Every positive t at which two same-size dual fullerenes are cospectral for A + tD, through C_60 (plan02.md,
+section 5; evaluation01.md option 1). Written independently of evaluation01's check_positive_ratios.py.
 
 Shift: M(t) = A + t(D - 6I) = A - t*P (P = indicator of the 12 pentagons); shifting by -6tI moves every eigenvalue by
 the same amount, so cospectrality for A + tD and for M(t) agree. For N x N matrices, cospectral <=> tr M^k equal
@@ -12,8 +12,9 @@ excluded up to k = N are cospectral at the positive roots of g_N; they are repor
 
 tau_k for k <= 12 come from int64 matrix powers at t = 0..12 (entries bounded by (6 + 12)^12 < 2^63, asserted) and
 exact interpolation; higher k (only for survivors) from exact Python integer powers.
-Usage: python3 all_t.py N_ATOMS [N_ATOMS ...]   (reads isomers_C<n>.txt from spiral_gen.py)
+Usage: python3 all_t.py N_ATOMS [N_ATOMS ...]   (reads isomers_C<n>.txt from spiral_gen.py, or isomers_C<n>.txt.gz)
 """
+import gzip
 import os
 import sys
 from fractions import Fraction as Fr
@@ -28,7 +29,9 @@ KFAST = 12
 
 def load(n):
     out = []
-    for line in open(os.path.join(HERE, f"isomers_C{n}.txt")):
+    path = os.path.join(HERE, f"isomers_C{n}.txt")
+    fh = open(path) if os.path.exists(path) else gzip.open(path + ".gz", "rt")
+    for line in fh:
         tris = [tuple(map(int, t.split(","))) for t in line.split()]
         N = 1 + max(max(t) for t in tris)
         A = np.zeros((N, N), dtype=np.int64)

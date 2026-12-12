@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Counterexamples to the fullerene character conjecture and a spectral classification through C60: paper and code"
+title: "Counterexamples to the fullerene character conjecture and a spectral classification through C80: paper and code"
 authors:
   - family-names: Parker
     given-names: Bill
@@ -13,7 +13,7 @@ identifiers:
     value: "10.5281/zenodo.25110922"
     description: "Version 1.0.0"
 repository-code: "https://github.com/Mind37/fullerene-character"
-version: "1.0.1"
+version: "1.0.2"
 date-released: "2026-12-12"
 keywords:
   - fullerene
